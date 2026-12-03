@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — OnlyPlayer</title>
+<meta name="description" content="Help with OnlyPlayer for macOS: playback, casting to DLNA, Chromecast, Google TV and Roku, subtitles, purchases and refunds.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="OnlyPlayer icon">
+      <span>OnlyPlayer</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features" class="nav-hide">Features</a>
+      <a href="index.html#casting" class="nav-hide">Casting</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html" class="is-current">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="doc-head">
+      <span class="eyebrow">Help</span>
+      <h1>Support</h1>
+      <p class="meta">
+        OnlyPlayer for macOS 14 or later. Most questions are answered below — if not,
+        email us and you will get a reply.
+      </p>
+    </div>
+
+    <div class="doc-body" style="padding-top:36px;">
+
+      <h2 style="margin-top:0;border-top:0;padding-top:0;">Getting started</h2>
+
+      <div class="faq">
+        <details open>
+          <summary>How do I open a video?</summary>
+          <div class="answer">
+            <p>
+              Drag a file onto the player window, or use <em>File &rarr; Open…</em>
+              (<kbd>&#8984;O</kbd>). Drop a <strong>folder</strong> to queue everything inside
+              it. To play something on the web, use <em>File &rarr; Open Online Video…</em> and
+              paste a direct video or HLS (<code>.m3u8</code>) URL.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Which formats are supported?</summary>
+          <div class="answer">
+            <p>
+              MKV, MP4, MOV, AVI, TS, M2TS and WEBM containers open directly, with no
+              pre-conversion. H.264 and H.265 are hardware-decoded. AV1 is converted once on
+              first play and cached, so the second play is instant. Audio tracks in AAC, AC-3,
+              E-AC-3, Opus, FLAC and PCM play directly.
+            </p>
+            <p>
+              Some containers are not supported at all — ASF, RealMedia and raw FLAC files, for
+              example. OnlyPlayer is a player, not a converter; it will not transcode a file
+              into a different container.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <h2>Casting</h2>
+
+      <div class="faq">
+        <details open>
+          <summary>My TV does not appear in the cast menu</summary>
+          <div class="answer">
+            <p>Work through these in order — they cover almost every case:</p>
+            <ul>
+              <li>
+                <strong>Same network.</strong> The Mac and the TV must be on the same Wi-Fi or
+                Ethernet network. Guest networks and VLANs usually block device discovery.
+              </li>
+              <li>
+                <strong>Local Network permission.</strong> On macOS 15 and later, allow
+                OnlyPlayer under <em>System Settings &rarr; Privacy &amp; Security &rarr; Local
+                Network</em>. Without it, discovery silently returns nothing.
+              </li>
+              <li>
+                <strong>The TV must accept DLNA/UPnP.</strong> Many sets ship with it disabled or
+                hidden behind a setting called <em>Media Sharing</em>, <em>Smart View</em> or
+                similar. AirPlay-only displays will only show up through AirPlay.
+              </li>
+              <li>
+                <strong>Cancel any running screen mirroring.</strong> A TV that is currently
+                mirroring may refuse a second session.
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Do I have to pay to cast?</summary>
+          <div class="answer">
+            <p>
+              AirPlay is free — macOS handles it, so OnlyPlayer just hands the picture over.
+              Casting to <strong>DLNA, Chromecast, Google TV and Roku</strong> devices needs the
+              one-time <em>Cast Unlock</em> purchase, $19.99.
+            </p>
+            <p>
+              You get <strong>three trial sessions of up to ten minutes each</strong> before
+              buying, so you can confirm the TV in front of you actually works. The trial is per
+              install, not per device.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>I bought Cast Unlock on another Mac</summary>
+          <div class="answer">
+            <p>
+              The purchase is tied to your Apple ID, not to the machine. Open the cast menu and
+              choose <em>Restore Purchases</em> — or simply make sure you are signed into the
+              same Apple ID in the App Store. If the app still shows the unlock screen, quit and
+              reopen OnlyPlayer once.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Playback starts on the TV, then stops</summary>
+          <div class="answer">
+            <p>
+              The TV pulls the stream from a small HTTP server on your Mac; if the Mac sleeps, or
+              the two devices lose sight of each other, the stream ends. Keep the lid open, and
+              check that no firewall rule is blocking incoming connections for OnlyPlayer.
+            </p>
+            <p>
+              Very large files on a slow Wi-Fi link can also stall. Wired Ethernet on either end
+              fixes it.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <h2>Subtitles</h2>
+
+      <div class="faq">
+        <details>
+          <summary>My subtitle file is not picked up automatically</summary>
+          <div class="answer">
+            <p>
+              OnlyPlayer looks for a subtitle with the <strong>same base name</strong> as the
+              video, in the <strong>same folder</strong> —
+              <code>Movie.mkv</code> next to <code>Movie.srt</code> or
+              <code>Movie.en.srt</code>. Subfolders are not scanned.
+            </p>
+            <p>
+              If the names differ, load it manually from the Subtitles menu. Note that a folder
+              the app has not been granted access to (for example under
+              <code>~/Movies</code> with macOS privacy protection) cannot be enumerated; opening
+              the video from that folder once grants access.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>ASS subtitles lose their styling</summary>
+          <div class="answer">
+            <p>
+              They should not — OnlyPlayer renders ASS/SSA outlines, positioning and effects as
+              authored, including a real negative stroke width. If a specific file looks wrong,
+              send it to the address below and it will be investigated.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Online subtitle search returns nothing</summary>
+          <div class="answer">
+            <p>
+              The built-in search uses Shooter and matches on the file name, so files with
+              release-group noise in the name match poorly — rename the file to its plain title
+              first. The optional ASSRT provider needs your own API token, entered in the subtitle
+              panel.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <h2>Purchases and refunds</h2>
+
+      <div class="faq">
+        <details>
+          <summary>How do I get a refund?</summary>
+          <div class="answer">
+            <p>
+              All payments are handled by Apple, so refunds are too. Go to
+              <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>,
+              sign in with the Apple ID used for the purchase, and request a refund for
+              <em>Cast Unlock</em>. OnlyPlayer cannot issue refunds directly, but a refund does
+              revoke the unlock.
+            </p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Does the purchase expire or renew?</summary>
+          <div class="answer">
+            <p>
+              No. Cast Unlock is a one-time, non-consumable purchase — no subscription, no
+              renewal, no expiry. It follows your Apple ID to any Mac you sign into.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <h2>Privacy</h2>
+
+      <div class="faq">
+        <details>
+          <summary>What data does OnlyPlayer send?</summary>
+          <div class="answer">
+            <p>
+              None, unless you explicitly start something that needs the network: opening an
+              online URL, searching subtitles, or casting to a device on your own network.
+              There is no analytics, no telemetry and no account. The full detail is in the
+              <a href="privacy.html">privacy policy</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <h3>Still stuck?</h3>
+          <p>Describe what you played, what happened, and your macOS version. Replies usually come within two days.</p>
+        </div>
+        <a class="btn" href="mailto:only_wsx@163.com?subject=OnlyPlayer%20support">Email support</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      <span>OnlyPlayer</span>
+    </a>
+    <nav class="footer-nav">
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <p class="legal">
+      OnlyPlayer links against FFmpeg under the GNU Lesser General Public License v2.1 or
+      later. Copyright &copy; 2026. OnlyPlayer does not provide or endorse any content.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlyPlayer — a macOS video player that plays everything and casts anywhere</title>
+<meta name="description" content="OnlyPlayer is a video player for macOS. Open MKV, AVI, TS, M2TS, WEBM and MOV with no pre-conversion, render ASS subtitles as authored, and cast to DLNA, Chromecast, Google TV, Roku or AirPlay. No account, no analytics.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="OnlyPlayer icon">
+      <span>OnlyPlayer</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features" class="nav-hide">Features</a>
+      <a href="index.html#casting" class="nav-hide">Casting</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">A video player for macOS</span>
+      <h1>Play anything. Cast it anywhere.</h1>
+      <p class="lede">
+        OnlyPlayer is a video player for macOS that does one thing well: play your files
+        properly — then send them to the biggest screen in the room.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#features">See what it does</a>
+        <a class="btn btn-ghost" href="privacy.html">Read the privacy policy</a>
+      </div>
+      <p class="hero-note">
+        Requires macOS 14 or later. <!-- Replace with the App Store badge once the listing is live. -->
+      </p>
+      <figure class="hero-shot">
+        <img src="assets/playing.jpg" alt="OnlyPlayer playing a 1080p clip, with the playback controls visible">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Built for the files you actually have</span>
+        <h2>No conversion step. No format roulette.</h2>
+        <p>
+          FFmpeg is built in, so containers other players refuse to open just open.
+          Hardware decoding handles H.264 and H.265; AV1 is converted once and cached
+          locally.
+        </p>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <span class="tag">Casting</span>
+          <h3>One click to the big screen</h3>
+          <p>
+            Pick a TV from the player's cast menu and the picture moves. DLNA, Chromecast,
+            Google TV and Roku are supported, alongside AirPlay from macOS.
+          </p>
+          <p>
+            When you cast a local file, the TV pulls the stream directly from your Mac.
+            Nothing is relayed through a third-party server, and nothing is uploaded.
+          </p>
+          <ul class="specs">
+            <li>AirPlay — free, handled by macOS</li>
+            <li>DLNA &middot; Chromecast &middot; Google TV &middot; Roku — one-time unlock</li>
+            <li>Three 10-minute trials before you decide</li>
+          </ul>
+        </div>
+        <figure class="row-shot">
+          <img src="assets/castpanel.jpg" alt="The cast panel listing AirPlay and devices found on the local network">
+        </figure>
+      </div>
+
+      <div class="row row--flip">
+        <div class="row-text">
+          <span class="tag">Playback</span>
+          <h3>Your Mac keeps playing while the TV takes over</h3>
+          <p>
+            You stay in control. Pause from the Mac, scrub from the Mac, pick the next
+            episode from the Mac — the TV just renders what it is told to render.
+          </p>
+          <ul class="specs">
+            <li>Local HTTP stream served to one device at a time</li>
+            <li>Playback state stays in sync</li>
+            <li>Stop and return to local playback in one click</li>
+          </ul>
+        </div>
+        <figure class="row-shot">
+          <img src="assets/cast.jpg" alt="OnlyPlayer showing the casting screen while a video plays on a TV">
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <span class="tag">Queue</span>
+          <h3>Line up a whole season</h3>
+          <p>
+            Drop a folder on the player and it becomes a queue. Episode after episode,
+            with repeat and shuffle where you expect them.
+          </p>
+          <ul class="specs">
+            <li>Folder-as-playlist, sorted naturally</li>
+            <li>Repeat one, repeat all, shuffle</li>
+            <li>Remembers where you stopped</li>
+          </ul>
+        </div>
+        <figure class="row-shot">
+          <img src="assets/queue.jpg" alt="The playlist panel with four episodes queued">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DETAILS ============ -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Details that matter</span>
+        <h2>Small things, done properly.</h2>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Subtitles handled</h4>
+          <p>Same-name subtitle files next to your video load automatically. SRT, ASS, SSA and VTT are supported, with ASS outlines, positioning and effects rendered as authored.</p>
+        </div>
+        <div class="card">
+          <h4>Picture in Picture</h4>
+          <p>Float the video above your other windows and get on with work. Resizes down to 240&times;135 without breaking the aspect ratio.</p>
+        </div>
+        <div class="card">
+          <h4>Speed and sync</h4>
+          <p>0.25&times; to 4&times; with pitch correction, plus an audio delay slider for files where the sound never quite lined up.</p>
+        </div>
+        <div class="card">
+          <h4>Pick up where you stopped</h4>
+          <p>Playback position is remembered per file. Close the laptop, come back a day later, keep watching.</p>
+        </div>
+        <div class="card">
+          <h4>The screen stays awake</h4>
+          <p>While a video is playing, OnlyPlayer keeps the display and the system from sleeping — and stops doing so the moment you pause.</p>
+        </div>
+        <div class="card">
+          <h4>No account. Ever.</h4>
+          <p>No sign-up, no email, no analytics SDK, no advertising. There is no server to send anything to.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASTING / PURCHASE ============ -->
+  <section class="section" id="casting">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Free to play. Pay once to cast.</h2>
+        <p>
+          Everything local is free, forever: playback, formats, subtitles, the queue,
+          Picture in Picture, speed control. AirPlay is free too, because macOS handles it.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h4>Free</h4>
+          <p>Local and online playback, every supported format, subtitle discovery and search, playlists, Picture in Picture, speed and audio delay, display-sleep prevention.</p>
+        </div>
+        <div class="card">
+          <h4>Cast Unlock — $19.99 once</h4>
+          <p>Unlocks casting to DLNA, Chromecast, Google TV and Roku devices. One purchase per Apple ID, no subscription, restorable on any Mac you sign into.</p>
+        </div>
+        <div class="card">
+          <h4>Try before you buy</h4>
+          <p>Three casting sessions of up to ten minutes each are included, so you can confirm your TV works before spending anything.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>OnlyPlayer ships with no content.</strong>
+        Everything you play is a file you opened or a URL you pasted. There are no built-in
+        channels, no bundled streams, no recommended sources.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY TEASER ============ -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Privacy</span>
+        <h2>It runs on your Mac. That is the whole architecture.</h2>
+        <p>
+          No analytics, no telemetry, no crash reporting service, no advertising SDK,
+          no third-party trackers. The only network requests are the ones you start:
+          an online video URL you pasted, a subtitle search you asked for, or a cast
+          to a device on your own network.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="privacy.html">Read the privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      <span>OnlyPlayer</span>
+    </a>
+    <nav class="footer-nav">
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <p class="legal">
+      OnlyPlayer links against FFmpeg under the GNU Lesser General Public License v2.1 or
+      later. Copyright &copy; 2026. OnlyPlayer does not provide or endorse any content.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

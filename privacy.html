@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — OnlyPlayer</title>
+<meta name="description" content="OnlyPlayer does not collect, transmit, store or sell any personal data. Read the full privacy policy.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="OnlyPlayer icon">
+      <span>OnlyPlayer</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features" class="nav-hide">Features</a>
+      <a href="index.html#casting" class="nav-hide">Casting</a>
+      <a href="privacy.html" class="is-current">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="doc-head">
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: 31 October 2026 &middot; Applies to OnlyPlayer for macOS</p>
+    </div>
+
+    <div class="doc-body">
+
+      <div class="summary-box">
+        <strong>In one sentence:</strong> OnlyPlayer does not collect, transmit, store or
+        sell any personal data. The app runs entirely on your device. The only network
+        communications are those you explicitly initiate.
+      </div>
+
+      <h2>Scope</h2>
+      <p>
+        This policy covers the OnlyPlayer application for macOS and the purchase of its
+        optional in-app feature. It does not cover the App Store itself, which is operated
+        by Apple under Apple's own privacy policy.
+      </p>
+
+      <h2>What stays on your device</h2>
+      <p>
+        OnlyPlayer reads files from your disk and keeps its own state locally. The
+        following is written to your Mac and never uploaded:
+      </p>
+      <ul>
+        <li>
+          <strong>Video files you open.</strong> OnlyPlayer reads them from disk to decode
+          and display.
+        </li>
+        <li>
+          <strong>Downloaded subtitles.</strong> By default they are saved next to the video
+          file, in the same folder. If that folder is not writable — a read-only disc, a
+          network volume, or a file opened without folder permission — the subtitle is saved
+          to <code>~/Library/Application Support/OnlyPlayer/Subtitles/</code> instead, and the
+          app tells you so.
+        </li>
+        <li>
+          <strong>Security-scoped bookmarks for recently opened files</strong>, so the app can
+          reopen them after a restart:
+          <code>~/Library/Application Support/OnlyPlayer/recents-bookmarks.plist</code>.
+          A bookmark is an opaque reference that may include the file path. It stays on your
+          Mac and is never uploaded.
+        </li>
+        <li>
+          <strong>Playback preferences</strong> — playback speed, audio delay, subtitle font
+          size, subtitle position, repeat mode — and casting trial state. Stored locally via
+          <code>UserDefaults</code>.
+        </li>
+        <li>
+          <strong>Your ASSRT API token</strong>, only if you enter one. It is stored in the
+          macOS Keychain, not in a plain preferences file, and is never transmitted to anyone
+          except <code>api.assrt.net</code> as part of your own subtitle searches. You can
+          clear it at any time from the subtitle search panel.
+        </li>
+        <li>
+          <strong>Casting session state</strong> — the currently selected DLNA device and the
+          last streamed URL token. In memory only; not persisted.
+        </li>
+        <li>
+          <strong>Window position and fullscreen state.</strong> Standard macOS app behaviour.
+        </li>
+      </ul>
+      <p>None of this leaves your machine.</p>
+
+      <h2>What leaves your device — and only when you ask</h2>
+      <p>
+        OnlyPlayer makes outbound network requests <strong>only</strong> in the situations
+        below, all of which require an explicit action from you.
+      </p>
+
+      <h3>1. Opening an online video URL</h3>
+      <p>
+        When you use <em>File &rarr; Open Online Video…</em>, OnlyPlayer issues an HTTP
+        <code>GET</code> to the URL you typed. OnlyPlayer does not redirect, proxy or rewrite
+        your request.
+      </p>
+
+      <h3>2. Online subtitle search (Shooter)</h3>
+      <p>
+        When you use <em>Subtitles &rarr; Search Online…</em>, OnlyPlayer sends a POST request
+        to <code>https://www.shooter.cn/api/subapi.php</code> containing the file name you are
+        playing and your preferred language (<code>Chn</code> or <code>Eng</code>), so the
+        service can match it against its index. There is no user identifier, no IP-based
+        fingerprinting and no analytics payload.
+      </p>
+
+      <h3>3. Online subtitle search (ASSRT, optional)</h3>
+      <p>
+        This is enabled only after you paste your own ASSRT API token into the subtitle panel.
+        OnlyPlayer sends a GET request to <code>https://api.assrt.net/v1/sub/search</code>
+        containing that token, your title keyword and a language filter. The token is issued by
+        assrt.net after you register there; OnlyPlayer stores it only in the local Keychain and
+        never uploads or syncs it. You can clear it at any time from the subtitle panel.
+      </p>
+
+      <h3>4. Online subtitle download</h3>
+      <p>
+        When you click a search result, OnlyPlayer downloads the subtitle file to your local
+        disk with a direct HTTPS GET to the link provided by the subtitle service.
+      </p>
+
+      <h3>5. Casting to a DLNA device</h3>
+      <p>
+        When you start casting to a DLNA-compatible TV, OnlyPlayer opens a local HTTP server on
+        a random TCP port on your machine and sends SSDP multicast packets to
+        <code>239.255.255.250:1900</code> to discover devices on your local network. The local
+        HTTP server only serves the media file you are currently casting, and only to the
+        device you selected. No traffic leaves your local network.
+      </p>
+
+      <h3>6. AirPlay</h3>
+      <p>
+        AirPlay uses macOS's built-in stack. OnlyPlayer does not see the contents of AirPlay
+        traffic; Apple handles the routing.
+      </p>
+
+      <h3>7. In-App Purchase</h3>
+      <p>
+        OnlyPlayer offers a one-time, non-consumable purchase — <em>Cast Unlock</em>, $19.99 —
+        that unlocks casting to DLNA, Chromecast, Google TV and Roku devices. The entire
+        purchase flow (product listing, payment, receipts, refunds) is handled by the App
+        Store. OnlyPlayer never sees your name, email address, payment method or Apple ID.
+        What the app receives from StoreKit is a single boolean fact — <em>this product is
+        owned</em> — verified and cached locally by the system. No purchase information is
+        transmitted to or stored by OnlyPlayer.
+      </p>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>No analytics, no telemetry, no crash reporting service.</li>
+        <li>No advertising SDKs.</li>
+        <li>No third-party trackers of any kind.</li>
+        <li>
+          No account system. OnlyPlayer has no login. Purchases are tied to your Apple ID by
+          the App Store — there is no OnlyPlayer account, and no email address is ever
+          requested.
+        </li>
+        <li>No &ldquo;phone home&rdquo; requests on launch or in the background.</li>
+        <li>No cookies, and no tracking across this website or any other.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>
+        OnlyPlayer does not target children, does not collect data from any user (minor or
+        otherwise), and complies with the Children's Online Privacy Protection Act (COPPA) and
+        equivalent regulations by virtue of collecting no data at all.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Because OnlyPlayer collects no personal data, there is nothing to access, correct,
+        export or delete on our side. Data described above lives on your own Mac; deleting the
+        app and its container removes it. If you have a question about this, contact us using
+        the address below.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        Material changes will be reflected by updating the &ldquo;Last updated&rdquo; date at
+        the top of this page and shipping a new release. The full history of this policy is
+        kept in the project's version control.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy questions, email
+        <a href="mailto:only_wsx@163.com">only_wsx@163.com</a>. You can also read the
+        <a href="support.html">support page</a> for general help.
+      </p>
+
+      <h2>License notice (LGPL)</h2>
+      <p>
+        OnlyPlayer links against FFmpeg under the GNU Lesser General Public License v2.1 or
+        later. See <code>LICENSE.html</code> and <code>LICENSE-LGPL-2.1.txt</code> bundled
+        with the app.
+      </p>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="">
+      <span>OnlyPlayer</span>
+    </a>
+    <nav class="footer-nav">
+      <a href="index.html#features">Features</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <p class="legal">
+      OnlyPlayer links against FFmpeg under the GNU Lesser General Public License v2.1 or
+      later. Copyright &copy; 2026. OnlyPlayer does not provide or endorse any content.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
